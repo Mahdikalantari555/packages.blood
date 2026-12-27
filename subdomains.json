@@ -1,6 +1,7 @@
 {
   "amqp": "infinitytmbots.github.io/amqp.blood",
   "atria": "dylbradley.github.io/atria",
+  "bank": "bloodbank-api.pages.dev",
   "blood-oath": "komplexkonjugat.github.io/blood-oath",
   "bloodcn": "dazacode.github.io/bloodcn",
   "blooddoc": "ahmedwael216.gitlab.io",
