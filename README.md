@@ -1,6 +1,6 @@
 # packages.blood
 
-Free `NAME.bloodpkgs.org` subdomains for projects for the [Blood](https://blood-lang.org/) programming language, in the way of [js.org](https://js.org).
+Free `NAME.bloodpkgs.org` subdomains for projects for the [Blood](https://blood-lang.org/) programming language.
 
 [`subdomains.json`](subdomains.json) has every subdomain. When a pull request that changes it is merged, the DNS records follow.
 
@@ -60,3 +60,7 @@ npm run sync -- --dry-run # Lists the DNS changes without making them
 ```
 
 The page in [`site`](site) follows the look of [blood-lang.org](https://blood-lang.org/). Its fonts, OpenMono and Anton, are under the [SIL Open Font License](site/fonts).
+
+## License
+
+[MIT](LICENSE). packages.blood and bloodpkgs.org operate solely on a non-profit basis.

@@ -48,8 +48,8 @@
       </a>
       <h1>blood-audit</h1>
       <p>
-        checks your Blood project for <mark>known vulnerabilities</mark>.<br>
-        free, for GitHub Actions and your terminal. like npm audit, for the Blood programming language.
+        review <mark>dependency changes</mark> before you merge.<br>
+        check published advisories, version tags and new permissions in GitHub Actions or your terminal.
       </p>
       <p class="links">
         <a href="https://github.com/infinitytmbots/blood-audit">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
@@ -64,6 +64,7 @@
           <p>it never builds or runs your project.</p>
         </div>
         <div>
+          <p><b>changes since the base commit.</b> see which dependencies changed, which advisories were resolved and which packages gained permissions.</p>
           <p><b>known vulnerabilities</b> in your Blood version and your packages.</p>
           <p><b>moved tags.</b> a package's version is a Git tag, and its owner can point it at other code later. you hear about it if that happens to a version you use.</p>
           <p><b>unlocked packages.</b> if one is missing from package.lock, nobody can tell which code you get.</p>
@@ -91,7 +92,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: infinitytmbots/blood-audit@v1</code></pre>
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: infinitytmbots/blood-audit@v1
+        with:
+          compare-with-base: true</code></pre>
           <p class="links"><a href="https://github.com/infinitytmbots/blood-audit#github-action">all options <svg aria-hidden="true"><use href="#out"/></svg></a></p>
         </div>
       </section>
@@ -103,18 +109,16 @@ jobs:
         </div>
         <div>
           <p>run this in your project's folder.</p>
-          <pre class="box"><code>npx github:infinitytmbots/blood-audit</code></pre>
-          <p>for each problem, it names the version that fixes it, if there is one:</p>
-          <pre class="box"><code>HIGH  Blood 0.0.22: Building a cloned repo can
-run its author's code through an `@rpath` linker file
-  <i>Update to 0.0.23.</i></code></pre>
+          <pre class="box"><code>pnpm dlx github:infinitytmbots/blood-audit</code></pre>
+          <p>updates are grouped by package, and each names the version that fixes it, if there is one:</p>
+          <pre class="box"><code>Blood 0.0.21 · 7 affected · Update to 0.0.23.</code></pre>
         </div>
       </section>
 
       <section>
         <div>
           <h2>What a pass means</h2>
-          <p>no known problems. not "safe".</p>
+          <p>the configured checks passed.</p>
         </div>
         <div>
           <p>nobody may have found or reported a problem yet. if something can't be checked, the audit fails and says why.</p>
@@ -127,14 +131,14 @@ run its author's code through an `@rpath` linker file
           <p>open, and in the <a href="https://ossf.github.io/osv-schema/">OSV format</a>, so other tools can use it.</p>
         </div>
         <div>
-          <p>every hour, a job adds the <a href="https://github.com/anomalyco/blood/security/advisories">advisories Blood publishes</a>. for other packages, open a pull request.</p>
+          <p>every hour, a job adds the <a href="https://github.com/anomalyco/blood/security/advisories">advisories Blood publishes</a>, and those of a few packages. for other packages, open a pull request.</p>
           <p><b>found a new problem?</b> tell the package's author in private first. add it to the list once it is fixed or public.</p>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>run by the community, not by the Blood project. <a href="/">back to bloodpkgs.org</a></p>
+      <p>run by the community, solely on a non-profit basis, and not by the Blood project. <a href="/">back to bloodpkgs.org</a></p>
     </footer>
   </body>
 </html>
