@@ -25,6 +25,7 @@
   "mqtt": "infinitytmbots.github.io/mqtt.blood",
   "net": "z23.github.io/blood-net",
   "net-tools": "z23.github.io/blood-net-tools",
+  "normie": "fishyrene.github.io/normie",
   "oath": "baronunread.github.io/blood-oath",
   "oxy": "mysbryce.github.io/oxy",
   "plasmux": "juanpalopez.github.io/plasmux-for-blood",
@@ -36,6 +37,5 @@
   "spurt": "tosage05.github.io/spurt",
   "vein": "bloodvein.xyz",
   "vsr": "jonaienq.github.io/vsr-blood",
-  "wasmopt": "ilyasakin.github.io/bloodywasm-optimizer",
-  "normie": "fishyrene.github.io/normie"
+  "wasmopt": "ilyasakin.github.io/bloodywasm-optimizer"
 }
